@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Our Site</title>
+    <link rel="icon" type="image/x-icon" href="./1024.png">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to right, #2c3e50 0%, #2c3e50 6%, #ff6b6b 6%, #ff6b6b 100%);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            background: #2c3e50;
+            color: white;
+            padding: 20px 40px;
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            gap: 35px;
+            padding-right: 40px;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 20px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #5b9bd5 0%, #4a8bc2 100%);
+            text-align: center;
+            padding: 100px 20px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: 22px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 400px;
+        }
+
+        .about-content {
+            background: #3d5568;
+            color: white;
+            padding: 60px 40px;
+        }
+
+        .about-content h2 {
+            font-size: 30px;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .about-content p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        .about-image {
+            background-image: url(https://i.postimg.cc/j50F0f75/img.jpg);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .bottom-sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .offer-section {
+            background: #f4c67a;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .offer-section h2 {
+            font-size: 34px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .offer-section button {
+            background: #3d5568;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .offer-section button:hover {
+            background: #2c3e50;
+        }
+
+        .why-choose {
+            background: #5fc9b4;
+            padding: 60px 40px;
+            color: white;
+        }
+
+        .why-choose h2 {
+            font-size: 26px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .why-choose ul {
+            list-style: none;
+        }
+
+        .why-choose li {
+            margin: 10px 0;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .why-choose li::before {
+            content: '✓ ';
+            margin-right: 8px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 968px) {
+            .about-section { grid-template-columns: 1fr; }
+            .about-image { min-height: 300px; }
+            .bottom-sections { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                justify-content: center;
+                background: #ff6b6b;
+            }
+
+            .logo {
+                background: none;
+                padding: 20px;
+            }
+
+            nav {
+                position: absolute;
+                top: 60px;
+                left: 50%;
+                transform: translateX(-50%) translateY(-20px);
+                opacity: 0;
+                visibility: hidden;
+                background: #ff6b6b;
+                flex-direction: column;
+                width: 90%;
+                max-width: 300px;
+                padding: 20px;
+                gap: 15px;
+                transition: all 0.3s ease;
+                border-radius: 8px;
+                text-align: center;
+            }
+
+            nav.active {
+                opacity: 1;
+                visibility: visible;
+                transform: translateX(-50%) translateY(0);
+            }
+
+            .hamburger {
+                display: flex;
+                position: absolute;
+                right: 20px;
+            }
+
+            .hero h1 { font-size: 36px; }
+            .hero p { font-size: 18px; }
+            .hero { padding: 80px 20px; }
+
+            .about-content,
+            .offer-section,
+            .why-choose {
+                padding: 40px 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo { padding: 20px 25px; font-size: 16px; }
+            .hero h1 { font-size: 28px; }
+            .hero p { font-size: 16px; }
+            .about-content h2 { font-size: 24px; }
+            .offer-section h2 { font-size: 26px; }
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .footer-content h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 28px;
+            transition: 0.3s;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .social-icons a.youtube:hover { background: #FF0000; }
+        .social-icons a.linkedin:hover { background: #0077B5; }
+        .social-icons a.github:hover { background: #333; }
+        .social-icons a.instagram:hover {
+            background: linear-gradient(45deg,
+                    #f09433 0%, #e6683c 25%, #dc2743 50%,
+                    #cc2366 75%, #bc1888 100%);
+        }
+
+        .footer-bottom {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">Nitin Gahlot</div>
+        <nav id="nav">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Welcome to Our Site</h1>
+        <p>Discover amazing experiences</p>
+    </section>
+
+    <section class="about-section" id="about">
+        <div class="about-content">
+            <h2>About Our Company</h2>
+            <p>We are dedicated to providing exceptional service and innovative solutions.</p>
+            <p>With years of industry experience, we help clients achieve their goals.</p>
+            <p>Our attention to detail sets us apart.</p>
+        </div>
+
+        <div class="about-image"></div>
+    </section>
+
+    <div class="bottom-sections">
+        <section class="offer-section" id="services">
+            <h2>Special Offer!</h2>
+            <button>Get Started Today</button>
+        </section>
+
+        <section class="why-choose" id="contact">
+            <h2>Why Choose Us?</h2>
+            <ul>
+                <li>24/7 Customer Support</li>
+                <li>Industry Leading Experts</li>
+                <li>Satisfaction Guaranteed</li>
+            </ul>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h3>Connect With Us</h3>
+
+            <div class="social-icons">
+                <a href="https://www.linkedin.com/in/nitin-gahlot-b35375382/" target="_blank" class="linkedin">
+                    LinkedIn
+                </a>
+                <a href="https://github.com/NitinGahlot12" target="_blank" class="github">
+                    GitHub
+                </a>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; Developed by Nitin Gahlot</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('nav').classList.toggle('active');
+        }
+
+        document.addEventListener('click', function (event) {
+            const nav = document.getElementById('nav');
+            const hamburger = document.querySelector('.hamburger');
+
+            if (!nav.contains(event.target) && !hamburger.contains(event.target)) {
+                nav.classList.remove('active');
+            }
+        });
+
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('nav').classList.remove('active');
+            });
+        });
+    </script>
+
+</body>
+
+</html>
